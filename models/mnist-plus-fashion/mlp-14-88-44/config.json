@@ -1,0 +1,16 @@
+{
+  "benchmark": "mnist-plus-fashion",
+  "name": "mlp-14-88-44",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 20,
+  "hidden_sizes": [
+    14,
+    88,
+    44
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-14-88-44-20 ReLU MLP trained from scratch with a Muon-style optimiser (batch 256, cosine LR from 4e-3, about 12,000 epochs). Images with loss below 0.02 are visited a quarter as often."
+}
