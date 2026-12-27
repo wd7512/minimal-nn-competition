@@ -5721,6 +5721,27 @@
       "samples": 140000,
       "structure": [
         784,
+        14,
+        88,
+        44,
+        20
+      ]
+    },
+    "name": "mlp-14-88-44",
+    "parameter_count": 17126,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-14-88-44",
+    "submitted_at": "2026-12-27"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
         16,
         64,
         64,
