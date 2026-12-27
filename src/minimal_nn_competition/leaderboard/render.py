@@ -56,6 +56,7 @@ _VERSION_LABELS = {
     "snake-obstacles-8x8": "Obstacles 8×8",
     "mnist": "MNIST",
     "fashion-mnist": "Fashion-MNIST",
+    "mnist-plus-fashion": "MNIST + Fashion-MNIST",
     "mnist-shuffled": "MNIST Shuffled",
     "fashion-mnist-shuffled": "Fashion-MNIST shuffled",
     "chess-eval-10k": "Stockfish 10k",

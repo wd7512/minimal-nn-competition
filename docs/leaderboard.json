@@ -5714,6 +5714,25 @@
     "submitted_at": "2026-10-23"
   },
   {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": false,
+      "samples": 140000,
+      "structure": [
+        784,
+        64,
+        10
+      ]
+    },
+    "name": "example",
+    "parameter_count": 50890,
+    "passed": false,
+    "score": 0.9410428571428572,
+    "submission": "example",
+    "submitted_at": "2026-12-27"
+  },
+  {
     "author": "wd7512",
     "benchmark": "mnist-shuffled",
     "details": {

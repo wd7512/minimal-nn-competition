@@ -1,13 +1,18 @@
 # How to make an Image compression submission
 
-The Image compression group contains two image-classification benchmarks: MNIST
-and Fashion-MNIST. Both use 784 flattened pixel inputs and 10 outputs. The score
+The Image compression group contains three image-classification benchmarks: MNIST,
+Fashion-MNIST, and MNIST + Fashion-MNIST (both in one model). All use 784 flattened pixel inputs and 10 outputs. The score
 is the fraction of all 70,000 examples (the official 60,000 training and 10,000
 test images combined) classified correctly; a submission passes at `1.0` — every
 example. There is no held-out split.
 
-Use `models/mnist/<name>/` for MNIST and `models/fashion-mnist/<name>/` for
-Fashion-MNIST.
+Use `models/mnist/<name>/` for MNIST, `models/fashion-mnist/<name>/` for
+Fashion-MNIST, and `models/mnist-plus-fashion/<name>/` for both.
+
+`mnist-plus-fashion` concatenates the two datasets unchanged: 140,000 images with
+their original 0-9 labels, so output 3 means both the digit 3 and a dress. The
+model is not told which dataset an image comes from. Everything else below
+applies as for the other two; set `"benchmark": "mnist-plus-fashion"`.
 
 ## 1. Create the submission
 
@@ -95,14 +100,21 @@ uv run mnnc download-fashion-mnist --output data
 uv run mnnc evaluate fashion-mnist models/fashion-mnist/example
 ```
 
+For MNIST + Fashion-MNIST:
+
+```bash
+uv run mnnc download-mnist-plus-fashion --output data
+uv run mnnc evaluate mnist-plus-fashion models/mnist-plus-fashion/example
+```
+
 The downloads write single `data/mnist.pt` and `data/fashion-mnist.pt` caches
 with all 70,000 examples. The caches store raw `(inputs, labels)` tensors, with
 inputs flattened to 784 values. The evaluator rejects caches that do not contain
-exactly 70,000 samples.
+exactly 70,000 samples (140,000 for the combined cache).
 
 ## Scoring
 
-Both benchmarks evaluate all 70,000 examples. Train on the same data you are
+Every benchmark evaluates its full dataset. Train on the same data you are
 scored on and fit every example exactly. The score is the fraction classified
 correctly, so a passing submission scores `1.0` (shown as `100.00%` on the
 site). Results rank passing submissions before failing submissions, then by
@@ -117,6 +129,8 @@ uv run mnnc download-mnist --output data
 uv run mnnc train-mnist
 uv run mnnc download-fashion-mnist --output data
 uv run mnnc train-fashion-mnist
+uv run mnnc download-mnist-plus-fashion --output data
+uv run mnnc train-mnist-plus-fashion
 ```
 
 Training uses Apple MPS automatically when available and takes only a few
@@ -145,4 +159,4 @@ Open a pull request targeting the upstream `submission` branch. Keep
 [How to validate a submission](how-to-validate-a-submission.md) for the
 review flow.
 
-Submissions of at most 120,000 parameters to any image board (MNIST, Fashion-MNIST and the shuffled variants of both) get a "Try the model" page: draw an image and the model runs in your browser, beside its first-layer weights.
+Submissions of at most 120,000 parameters to any image board (MNIST, Fashion-MNIST, MNIST + Fashion-MNIST and the shuffled variants of both) get a "Try the model" page: draw an image and the model runs in your browser, beside its first-layer weights.

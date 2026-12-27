@@ -119,16 +119,21 @@ def test_open_challenges_include_absent_benchmarks_with_working_destinations() -
     html = render_html(results)
     card = _FeaturedCards(html).cards["challenges"]
 
-    assert "10" in card.text
+    assert "11" in card.text
     assert "Find your next challenge" in card.text
     assert "Simple 8×8" in card.text
     assert "MNIST Shuffled" in card.text
-    assert len(card.links) == 10
+    assert len(card.links) == 11
     assert "#panel-snake-simple-8x8" in card.links
     assert "#panel-mnist" not in card.links
     assert "#panel-cartpole" not in card.links
     assert "#panel-custom-benchmark" not in card.links
-    for benchmark in ("fashion-mnist", "mnist-shuffled", "fashion-mnist-shuffled"):
+    for benchmark in (
+        "fashion-mnist",
+        "mnist-plus-fashion",
+        "mnist-shuffled",
+        "fashion-mnist-shuffled",
+    ):
         assert f"#panel-{benchmark}" in card.links
         assert f'id="panel-{benchmark}"' in html
     guide_prefix = "https://github.com/wd7512/minimal-nn-competition/blob/main/how-to/"
@@ -136,7 +141,7 @@ def test_open_challenges_include_absent_benchmarks_with_working_destinations() -
     assert guide_prefix + "how-to-make-a-chess-submission.md" in card.links
     assert guide_prefix + "how-to-make-a-control-submission.md" in card.links
     empty_card = _FeaturedCards(render_html([])).cards["challenges"]
-    assert len(empty_card.links) == 12
+    assert len(empty_card.links) == 13
     assert guide_prefix + "how-to-make-an-image-compression-submission.md" in empty_card.links
 
 

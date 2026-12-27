@@ -70,7 +70,9 @@ def test_exported_weights_match_the_model_and_render_a_widget(tmp_path, benchmar
     _record_replay(games, "tiny", create_benchmark(benchmark), submission)
     path = games / f"{benchmark}--tiny.json"
     payload = json.loads(path.read_text())
-    assert (len(payload["labels"] or []) == 10) == (benchmark == "fashion-mnist")
+    assert (len(payload["labels"] or []) == 10) == (
+        benchmark in ("fashion-mnist", "mnist-plus-fashion")
+    )
     pixels = [float(i % 2) if chess else float(i % 256) for i in range(size)]
     model = create_benchmark(benchmark).load_submission(submission).model
     expected = model(torch.tensor(pixels)[None] / (1 if chess else 255))[0]

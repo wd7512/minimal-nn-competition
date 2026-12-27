@@ -29,7 +29,7 @@ not fill surfaces or decorate every control.
 | Group | Versions, in order | Default |
 | --- | --- | --- |
 | Snake | Simple 8×8, Simple 16×16, Obstacles 8×8 | Simple 8×8 |
-| Image compression | MNIST, Fashion-MNIST | MNIST |
+| Image compression | MNIST, Fashion-MNIST, MNIST + Fashion-MNIST | MNIST |
 | Chess evaluation | Stockfish 10k, Stockfish 100k | Stockfish 10k |
 
 Unknown benchmarks fall back to their own single-version group after the known

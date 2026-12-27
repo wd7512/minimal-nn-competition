@@ -105,6 +105,11 @@ def _parser():
         default=Path("data/fashion-mnist.pt"),
     )
     collect.add_argument(
+        "--mnist-plus-fashion-data-path",
+        type=Path,
+        default=Path("data/mnist-plus-fashion.pt"),
+    )
+    collect.add_argument(
         "--mnist-shuffled-data-path",
         type=Path,
         default=Path("data/mnist-shuffled.pt"),
@@ -133,6 +138,10 @@ def _parser():
         "download-fashion-mnist", help="Download the official Fashion-MNIST dataset"
     )
     _download_args(download_fashion)
+    download_plus = add(
+        "download-mnist-plus-fashion", help="Download MNIST and Fashion-MNIST into one dataset"
+    )
+    _download_args(download_plus)
     download_shuffled = add(
         "download-mnist-shuffled", help="Download MNIST and use the frozen shuffled labels"
     )
@@ -146,6 +155,12 @@ def _parser():
     _classifier_train_args(train_mnist, "data/mnist.pt", "models/mnist/example")
     train_fashion = add("train-fashion-mnist", help="Train the Fashion-MNIST example submission")
     _classifier_train_args(train_fashion, "data/fashion-mnist.pt", "models/fashion-mnist/example")
+    train_plus = add(
+        "train-mnist-plus-fashion", help="Train the MNIST + Fashion-MNIST example submission"
+    )
+    _classifier_train_args(
+        train_plus, "data/mnist-plus-fashion.pt", "models/mnist-plus-fashion/example"
+    )
     for benchmark in SNAKE_BENCHMARKS:
         train_snake = add(f"train-{benchmark}", help=f"Train the {benchmark} example submission")
         train_snake.add_argument("--output", type=Path, default=Path(f"models/{benchmark}/example"))
@@ -286,6 +301,8 @@ def main(argv=None):
                     kwargs["data_path"] = args.data_path
                 elif submission.config.benchmark == "fashion-mnist":
                     kwargs["data_path"] = args.fashion_mnist_data_path
+                elif submission.config.benchmark == "mnist-plus-fashion":
+                    kwargs["data_path"] = args.mnist_plus_fashion_data_path
                 elif submission.config.benchmark == "mnist-shuffled":
                     kwargs["data_path"] = args.mnist_shuffled_data_path
                 elif submission.config.benchmark == "fashion-mnist-shuffled":
@@ -305,6 +322,7 @@ def main(argv=None):
     if args.command in (
         "download-mnist",
         "download-fashion-mnist",
+        "download-mnist-plus-fashion",
         "download-mnist-shuffled",
         "download-fashion-mnist-shuffled",
     ):
@@ -323,6 +341,10 @@ def main(argv=None):
             return 0
         if args.command == "download-mnist":
             from minimal_nn_competition.benchmarks.mnist import download_mnist
+        elif args.command == "download-mnist-plus-fashion":
+            from minimal_nn_competition.benchmarks.mnist_plus_fashion import (
+                download_mnist_plus_fashion as download_mnist,
+            )
         else:
             from minimal_nn_competition.benchmarks.fashion_mnist import download_fashion_mnist
 
@@ -333,9 +355,11 @@ def main(argv=None):
             return _fail(exc)
         _emit(cache_path)
         return 0
-    if args.command in ("train-mnist", "train-fashion-mnist"):
+    if args.command in ("train-mnist", "train-fashion-mnist", "train-mnist-plus-fashion"):
         if args.command == "train-mnist":
             from minimal_nn_competition.examples.mnist_submission import train
+        elif args.command == "train-mnist-plus-fashion":
+            from minimal_nn_competition.examples.mnist_plus_fashion_submission import train
         else:
             from minimal_nn_competition.examples.fashion_mnist_submission import train
 
@@ -408,6 +432,7 @@ def main(argv=None):
     if args.data_path is not None and args.benchmark not in (
         "mnist",
         "fashion-mnist",
+        "mnist-plus-fashion",
         "mnist-shuffled",
         "fashion-mnist-shuffled",
         *CHESS_BENCHMARKS,
@@ -421,6 +446,8 @@ def main(argv=None):
         kwargs["data_path"] = Path("data/mnist.pt")
     elif args.benchmark == "fashion-mnist":
         kwargs["data_path"] = Path("data/fashion-mnist.pt")
+    elif args.benchmark == "mnist-plus-fashion":
+        kwargs["data_path"] = Path("data/mnist-plus-fashion.pt")
     elif args.benchmark == "mnist-shuffled":
         kwargs["data_path"] = Path("data/mnist-shuffled.pt")
     elif args.benchmark == "fashion-mnist-shuffled":
