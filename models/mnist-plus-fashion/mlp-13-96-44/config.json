@@ -1,0 +1,16 @@
+{
+  "benchmark": "mnist-plus-fashion",
+  "name": "mlp-13-96-44",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 20,
+  "hidden_sizes": [
+    13,
+    96,
+    44
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-13-96-44-20 ReLU MLP trained with a Muon-style optimiser, then a warm restart at a lower learning rate."
+}
