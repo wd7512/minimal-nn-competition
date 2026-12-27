@@ -24,6 +24,12 @@ def score_submission(directory: Path, data_root: Path):
         )
 
         kwargs["data_path"] = download_fashion_mnist(data_root)
+    elif submission.config.benchmark == "mnist-plus-fashion":
+        from minimal_nn_competition.benchmarks.mnist_plus_fashion import (
+            download_mnist_plus_fashion,
+        )
+
+        kwargs["data_path"] = download_mnist_plus_fashion(data_root)
     elif submission.config.benchmark in ("mnist-shuffled", "fashion-mnist-shuffled"):
         from minimal_nn_competition.benchmarks.shuffled_mnist import download_shuffled_dataset
 

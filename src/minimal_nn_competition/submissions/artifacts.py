@@ -97,6 +97,10 @@ FASHION_LABELS = [
     "Bag",
     "Ankle-boot",
 ]
+IMAGE_LABELS = {
+    "fashion-mnist": FASHION_LABELS,
+    "mnist-plus-fashion": [f"{digit} / {label}" for digit, label in enumerate(FASHION_LABELS)],
+}
 
 
 def _weights_payload(loaded):
@@ -120,7 +124,7 @@ def _weights_payload(loaded):
         ],
         "relu": config.activation == "relu",
         "scale": 1 / 255 if config.normalisation else 1,
-        "labels": FASHION_LABELS if config.benchmark == "fashion-mnist" else None,
+        "labels": IMAGE_LABELS.get(config.benchmark),
     }
 
 

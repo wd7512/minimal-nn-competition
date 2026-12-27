@@ -13,7 +13,13 @@ from pathlib import Path
 CONTROL_SPEC = json.loads((Path(__file__).parent / "common/control/spec.json").read_text())
 
 CHESS_BENCHMARKS = ("chess-eval-10k", "chess-eval-100k")
-IMAGE_BENCHMARKS = ("mnist", "fashion-mnist", "mnist-shuffled", "fashion-mnist-shuffled")
+IMAGE_BENCHMARKS = (
+    "mnist",
+    "fashion-mnist",
+    "mnist-plus-fashion",
+    "mnist-shuffled",
+    "fashion-mnist-shuffled",
+)
 SNAKE_BENCHMARKS = ("snake-simple-8x8", "snake-simple-16x16", "snake-obstacles-8x8")
 RL_BENCHMARKS = tuple(CONTROL_SPEC["tasks"])
 # Benchmarks whose detail page runs the submission's weights in the browser.
@@ -29,6 +35,7 @@ def _factories():
     from minimal_nn_competition.benchmarks.fashion_mnist import FashionMnistBenchmark
     from minimal_nn_competition.benchmarks.lunarlander import LunarLanderBenchmark
     from minimal_nn_competition.benchmarks.mnist import MnistBenchmark
+    from minimal_nn_competition.benchmarks.mnist_plus_fashion import MnistPlusFashionBenchmark
     from minimal_nn_competition.benchmarks.pendulum import PendulumBenchmark
     from minimal_nn_competition.benchmarks.shuffled_mnist import (
         FashionMnistShuffledBenchmark,
@@ -46,6 +53,7 @@ def _factories():
         "fashion-mnist-shuffled": FashionMnistShuffledBenchmark,
         "lunarlander-gym-v1": LunarLanderBenchmark,
         "mnist": MnistBenchmark,
+        "mnist-plus-fashion": MnistPlusFashionBenchmark,
         "mnist-shuffled": MnistShuffledBenchmark,
         "pendulum-gym-v1": PendulumBenchmark,
         "snake-simple-8x8": SnakeSimple8x8Benchmark,

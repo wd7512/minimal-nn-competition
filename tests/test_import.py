@@ -19,6 +19,7 @@ def test_main_lists_benchmarks(capsys: pytest.CaptureFixture[str]) -> None:
         "fashion-mnist-shuffled",
         "lunarlander-gym-v1",
         "mnist",
+        "mnist-plus-fashion",
         "mnist-shuffled",
         "pendulum-gym-v1",
         "snake-obstacles-8x8",

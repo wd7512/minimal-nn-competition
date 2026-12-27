@@ -54,6 +54,7 @@ def test_registry_and_list_include_16x16(capsys: pytest.CaptureFixture[str]) -> 
         "fashion-mnist-shuffled",
         "lunarlander-gym-v1",
         "mnist",
+        "mnist-plus-fashion",
         "mnist-shuffled",
         "pendulum-gym-v1",
         "snake-obstacles-8x8",
