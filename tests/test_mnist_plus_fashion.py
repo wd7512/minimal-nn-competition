@@ -21,13 +21,14 @@ def sources(tmp_path: Path, monkeypatch) -> Path:
     return tmp_path
 
 
-def test_download_concatenates_both_datasets_unchanged(sources: Path, capsys) -> None:
+def test_download_joins_both_datasets_with_distinct_labels(sources: Path, capsys) -> None:
     assert main(["download-mnist-plus-fashion", "--output", str(sources)]) == 0
     cache = sources / "mnist-plus-fashion.pt"
     assert capsys.readouterr().out.strip() == str(cache)
     inputs, labels = torch.load(cache, weights_only=True)
     assert inputs.dtype == torch.uint8
-    assert inputs[:, 0].tolist() == labels.tolist() == [3, 7]
+    assert inputs[:, 0].tolist() == [3, 7]
+    assert labels.tolist() == [3, 17]
 
 
 def test_download_reuses_cache_unless_forced(sources: Path) -> None:
@@ -45,6 +46,7 @@ def test_example_trains_loads_and_requires_the_full_dataset(sources: Path) -> No
     command = ["train-mnist-plus-fashion", "--data-path", str(cache), "--output", str(output)]
     assert main([*command, "--epochs", "1", "--device", "cpu"]) == 0
     submission = Submission.from_directory(output)
+    assert submission.config.output_size == 20
     benchmark = create_benchmark("mnist-plus-fashion", data_path=cache, expected_samples=2)
     _, _, details = benchmark.evaluate(benchmark.load_submission(submission))
     assert details["samples"] == 2

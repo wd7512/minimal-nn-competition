@@ -99,7 +99,7 @@ FASHION_LABELS = [
 ]
 IMAGE_LABELS = {
     "fashion-mnist": FASHION_LABELS,
-    "mnist-plus-fashion": [f"{digit} / {label}" for digit, label in enumerate(FASHION_LABELS)],
+    "mnist-plus-fashion": [*map(str, range(10)), *FASHION_LABELS],
 }
 
 

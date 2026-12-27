@@ -11,19 +11,20 @@ class MnistPlusFashionBenchmark(ImageClassificationBenchmark):
     name = "mnist-plus-fashion"
     display_name = "MNIST + Fashion-MNIST"
     expected_samples = 140_000
+    output_size = 20
 
 
 def download_mnist_plus_fashion(destination, force=False):
-    """Concatenate the MNIST and Fashion-MNIST caches, keeping both sets of 0-9 labels."""
+    """Join both caches: MNIST keeps labels 0-9, Fashion-MNIST labels become 10-19."""
     import torch
 
     cache_path = destination / "mnist-plus-fashion.pt"
     if cache_path.is_file() and not force:
         return cache_path
-    sources = [
+    (digits, digit_labels), (clothes, clothes_labels) = (
         torch.load(download(destination, force=force), map_location="cpu", weights_only=True)
         for download in (download_mnist, download_fashion_mnist)
-    ]
-    inputs, labels = (torch.cat(parts) for parts in zip(*sources, strict=True))
-    torch.save((inputs, labels), cache_path)
+    )
+    labels = torch.cat((digit_labels, clothes_labels + 10))
+    torch.save((torch.cat((digits, clothes)), labels), cache_path)
     return cache_path
