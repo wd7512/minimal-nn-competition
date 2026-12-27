@@ -5722,13 +5722,13 @@
       "structure": [
         784,
         64,
-        10
+        20
       ]
     },
     "name": "example",
-    "parameter_count": 50890,
+    "parameter_count": 51540,
     "passed": false,
-    "score": 0.9410428571428572,
+    "score": 0.9428142857142857,
     "submission": "example",
     "submitted_at": "2026-12-27"
   },

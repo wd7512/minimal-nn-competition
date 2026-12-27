@@ -1,7 +1,8 @@
 # How to make an Image compression submission
 
 The Image compression group contains three image-classification benchmarks: MNIST,
-Fashion-MNIST, and MNIST + Fashion-MNIST (both in one model). All use 784 flattened pixel inputs and 10 outputs. The score
+Fashion-MNIST, and MNIST + Fashion-MNIST (both in one model). All use 784 flattened pixel inputs; the first two
+have 10 outputs and the combined one has 20. The score
 is the fraction of all 70,000 examples (the official 60,000 training and 10,000
 test images combined) classified correctly; a submission passes at `1.0` — every
 example. There is no held-out split.
@@ -9,10 +10,10 @@ example. There is no held-out split.
 Use `models/mnist/<name>/` for MNIST, `models/fashion-mnist/<name>/` for
 Fashion-MNIST, and `models/mnist-plus-fashion/<name>/` for both.
 
-`mnist-plus-fashion` concatenates the two datasets unchanged: 140,000 images with
-their original 0-9 labels, so output 3 means both the digit 3 and a dress. The
-model is not told which dataset an image comes from. Everything else below
-applies as for the other two; set `"benchmark": "mnist-plus-fashion"`.
+`mnist-plus-fashion` joins the two datasets: 140,000 images with 20 classes.
+Outputs 0-9 are the MNIST digits and 10-19 are the Fashion-MNIST labels plus 10.
+Everything else below applies as for the other two; set
+`"benchmark": "mnist-plus-fashion"` and `"output_size": 20`.
 
 ## 1. Create the submission
 
@@ -64,7 +65,8 @@ Fashion-MNIST:
 - `name` and `author` are required and shown on the leaderboard.
 - `description` is optional and is not shown on the site.
 - `architecture` is `mlp`.
-- `input_size` must be `784` and `output_size` must be `10`.
+- `input_size` must be `784` and `output_size` must be `10`
+  (`20` for `mnist-plus-fashion`).
 - `normalisation` is optional and defaults to `false`.
 
 Declare `hidden_sizes` and `activation`; omit `hidden_sizes` for a single layer.

@@ -63,16 +63,16 @@ def _forward(payload: dict, pixels: list[float]) -> list[float]:
 def test_exported_weights_match_the_model_and_render_a_widget(tmp_path, benchmark):
     chess = benchmark in CHESS_BENCHMARKS
     size, widget = (773, 'id="chess"') if chess else (784, 'id="pad"')
+    outputs = 1 if chess else create_benchmark(benchmark).output_size
     submission = _submission(
-        tmp_path, benchmark, [8, 6], normalise=not chess, inputs=size, outputs=1 if chess else 10
+        tmp_path, benchmark, [8, 6], normalise=not chess, inputs=size, outputs=outputs
     )
     games = tmp_path / "docs" / "games"
     _record_replay(games, "tiny", create_benchmark(benchmark), submission)
     path = games / f"{benchmark}--tiny.json"
     payload = json.loads(path.read_text())
-    assert (len(payload["labels"] or []) == 10) == (
-        benchmark in ("fashion-mnist", "mnist-plus-fashion")
-    )
+    labels = {"fashion-mnist": 10, "mnist-plus-fashion": 20}
+    assert len(payload["labels"] or []) == labels.get(benchmark, 0)
     pixels = [float(i % 2) if chess else float(i % 256) for i in range(size)]
     model = create_benchmark(benchmark).load_submission(submission).model
     expected = model(torch.tensor(pixels)[None] / (1 if chess else 255))[0]
