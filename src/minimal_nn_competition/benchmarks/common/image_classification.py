@@ -4,11 +4,12 @@ from minimal_nn_competition.model.entry import SubmissionError, materialize_subm
 
 
 class ImageClassificationBenchmark:
-    """Evaluate a 784-input, 10-output classifier against the full dataset."""
+    """Evaluate a 784-input classifier against the full dataset."""
 
     name: str
     display_name: str
     expected_samples: int = 70_000
+    output_size: int = 10
     batch_size: int = 512
 
     def __init__(self, data_path=None, threshold=1.0, expected_samples=None, batch_size=512):
@@ -25,8 +26,10 @@ class ImageClassificationBenchmark:
         config, name = submission.config, self.display_name
         if config.benchmark != self.name:
             raise ValueError(f"Submission benchmark does not match {name}")
-        if config.input_size != 784 or config.output_size != 10:
-            raise ValueError(f"{name} submissions must declare input_size 784 and output_size 10")
+        if config.input_size != 784 or config.output_size != self.output_size:
+            raise ValueError(
+                f"{name} submissions must declare input_size 784 and output_size {self.output_size}"
+            )
         return materialize_submission(submission)
 
     def evaluate(self, submission):
@@ -49,8 +52,9 @@ class ImageClassificationBenchmark:
             labels = labels.flatten()
             if len(inputs) != len(labels):
                 raise ValueError(f"{name} inputs and labels must have the same length")
-            if len(labels) == 0 or (labels < 0).any().item() or (labels > 9).any().item():
-                raise ValueError(f"{name} labels must be non-empty class indices from 0 to 9")
+            top = self.output_size - 1
+            if len(labels) == 0 or (labels < 0).any().item() or (labels > top).any().item():
+                raise ValueError(f"{name} labels must be non-empty class indices from 0 to {top}")
             if self.expected_samples is not None and len(labels) != self.expected_samples:
                 raise SubmissionError(
                     f"{name} dataset must contain exactly {self.expected_samples} samples, "
@@ -61,9 +65,9 @@ class ImageClassificationBenchmark:
                 for start in range(0, len(labels), self.batch_size):
                     batch = inputs[start : start + self.batch_size]
                     logits = submission.model(batch)
-                    if logits.ndim != 2 or logits.shape != (len(batch), 10):
+                    if logits.ndim != 2 or logits.shape != (len(batch), self.output_size):
                         raise SubmissionError(
-                            f"{name} model must return one ten-class row per input"
+                            f"{name} model must return one {self.output_size}-class row per input"
                         )
                     if not torch.isfinite(logits).all().item():
                         raise SubmissionError(f"{name} model returned non-finite scores")

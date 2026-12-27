@@ -37,6 +37,7 @@ def train_classifier(
     normalise=False,
     name=None,
     author="unknown",
+    output_size=10,
 ):
     """Train the example MLP and write ``config.json`` and ``model.pt``."""
     import torch
@@ -53,7 +54,7 @@ def train_classifier(
     if learning_rate is None:
         learning_rate = 1e-3 if normalise else 1e-4
 
-    model = build_model().to(device)
+    model = build_model(output_size=output_size).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     count = len(inputs)
 
@@ -80,7 +81,7 @@ def train_classifier(
         author=author or "unknown",
         architecture="mlp",
         input_size=784,
-        output_size=10,
+        output_size=output_size,
         hidden_sizes=[HIDDEN],
         activation="relu",
         normalisation=normalise,
