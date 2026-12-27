@@ -33,6 +33,10 @@ _FASHION_SOURCES = (
     f"{_BENCHMARKS}/fashion_mnist.py",
     f"{_EXAMPLES}/fashion_mnist_submission.py",
 )
+_MNIST_PLUS_FASHION_SOURCES = (
+    f"{_BENCHMARKS}/mnist_plus_fashion.py",
+    f"{_EXAMPLES}/mnist_plus_fashion_submission.py",
+)
 _SHUFFLED_MNIST_SOURCES = (f"{_BENCHMARKS}/shuffled_mnist.py",)
 _CHESS_SOURCES = (
     f"{_BENCHMARKS}/chess_eval.py",
@@ -170,6 +174,11 @@ tests/test_integration.py::test_evaluate_fashion_mnist_cli
 tests/test_integration.py::test_evaluate_fashion_mnist_uses_default_data_path
 tests/test_integration.py::test_collect_rejects_partial_fashion_mnist_dataset""".splitlines()
         ),
+    ),
+    Scope(
+        "mnist-plus-fashion",
+        _MNIST_PLUS_FASHION_SOURCES,
+        ("tests/test_mnist_plus_fashion.py",),
     ),
     Scope(
         "shuffled-labels",
