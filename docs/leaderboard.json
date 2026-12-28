@@ -1945,6 +1945,27 @@
     "submitted_at": "2026-10-24"
   },
   {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
+        73,
+        48,
+        10
+      ]
+    },
+    "name": "mlp-13-73-48",
+    "parameter_count": 15269,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-73-48",
+    "submitted_at": "2026-12-28"
+  },
+  {
     "author": "wd7512",
     "benchmark": "fashion-mnist",
     "details": {
