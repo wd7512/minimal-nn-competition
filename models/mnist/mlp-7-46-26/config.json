@@ -1,0 +1,16 @@
+{
+  "benchmark": "mnist",
+  "name": "mlp-7-46-26",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 10,
+  "hidden_sizes": [
+    7,
+    46,
+    26
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-7-46-26-10 ReLU MLP pruned from a larger passing network and retrained with a Muon-style optimiser in warm restarts, repeating still-misclassified images more often near the end."
+}
