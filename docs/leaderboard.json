@@ -5382,6 +5382,27 @@
       "structure": [
         784,
         7,
+        44,
+        26,
+        10
+      ]
+    },
+    "name": "mlp-7-44-26",
+    "parameter_count": 7287,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-7-44-26",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        7,
         46,
         26,
         10
