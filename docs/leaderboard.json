@@ -1953,6 +1953,27 @@
       "structure": [
         784,
         13,
+        65,
+        44,
+        10
+      ]
+    },
+    "name": "mlp-13-65-44",
+    "parameter_count": 14469,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-65-44",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
         68,
         45,
         10
