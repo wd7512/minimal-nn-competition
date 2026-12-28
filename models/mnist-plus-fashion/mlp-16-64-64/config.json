@@ -1,0 +1,16 @@
+{
+  "benchmark": "mnist-plus-fashion",
+  "name": "mlp-16-64-64",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 20,
+  "hidden_sizes": [
+    16,
+    64,
+    64
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-16-64-64-20 ReLU MLP trained from scratch with Adam (batch 256, cosine LR from 3e-3), then three warm restarts at 1e-3, 4e-4 and 2e-4. Images with loss below 0.02 are visited a quarter as often. 0 errors on all 140,000 images."
+}

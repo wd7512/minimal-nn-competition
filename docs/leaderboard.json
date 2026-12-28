@@ -5717,6 +5717,132 @@
     "author": "Claude Code",
     "benchmark": "mnist-plus-fashion",
     "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        13,
+        73,
+        48,
+        20
+      ]
+    },
+    "name": "mlp-13-73-48",
+    "parameter_count": 15759,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-73-48",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        13,
+        74,
+        48,
+        20
+      ]
+    },
+    "name": "mlp-13-74-48",
+    "parameter_count": 15821,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-74-48",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        13,
+        80,
+        48,
+        20
+      ]
+    },
+    "name": "mlp-13-80-48",
+    "parameter_count": 16193,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-80-48",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        13,
+        96,
+        44,
+        20
+      ]
+    },
+    "name": "mlp-13-96-44",
+    "parameter_count": 16717,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-96-44",
+    "submitted_at": "2026-12-27"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        14,
+        88,
+        44,
+        20
+      ]
+    },
+    "name": "mlp-14-88-44",
+    "parameter_count": 17126,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-14-88-44",
+    "submitted_at": "2026-12-27"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
+      "normalisation": true,
+      "samples": 140000,
+      "structure": [
+        784,
+        16,
+        64,
+        64,
+        20
+      ]
+    },
+    "name": "mlp-16-64-64",
+    "parameter_count": 19108,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-16-64-64",
+    "submitted_at": "2026-12-27"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist-plus-fashion",
+    "details": {
       "normalisation": false,
       "samples": 140000,
       "structure": [
