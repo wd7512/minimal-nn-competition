@@ -1,0 +1,16 @@
+{
+  "benchmark": "fashion-mnist",
+  "name": "mlp-13-68-45",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 10,
+  "hidden_sizes": [
+    13,
+    68,
+    45
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-13-68-45-10 ReLU MLP pruned from a larger passing network and retrained with a Muon-style optimiser in warm restarts, repeating still-misclassified images more often near the end."
+}
