@@ -1,0 +1,16 @@
+{
+  "benchmark": "fashion-mnist",
+  "name": "mlp-13-73-48",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 10,
+  "hidden_sizes": [
+    13,
+    73,
+    48
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-13-73-48-10 ReLU MLP: the ten Fashion outputs of mnist-plus-fashion/mlp-13-73-48, with no further training."
+}
