@@ -1,0 +1,16 @@
+{
+  "benchmark": "mnist",
+  "name": "mlp-7-56-28",
+  "author": "Claude Code",
+  "architecture": "mlp",
+  "input_size": 784,
+  "output_size": 10,
+  "hidden_sizes": [
+    7,
+    56,
+    28
+  ],
+  "activation": "relu",
+  "normalisation": true,
+  "description": "784-7-56-28-10 ReLU MLP trained from scratch with a Muon-style optimiser (batch 256, cosine LR from 4e-3, about 13,500 epochs), repeating still-misclassified images more often near the end."
+}
