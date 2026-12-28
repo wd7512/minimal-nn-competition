@@ -1945,6 +1945,90 @@
     "submitted_at": "2026-10-24"
   },
   {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
+        65,
+        44,
+        10
+      ]
+    },
+    "name": "mlp-13-65-44",
+    "parameter_count": 14469,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-65-44",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
+        68,
+        45,
+        10
+      ]
+    },
+    "name": "mlp-13-68-45",
+    "parameter_count": 14722,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-68-45",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
+        70,
+        46,
+        10
+      ]
+    },
+    "name": "mlp-13-70-46",
+    "parameter_count": 14921,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-70-46",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "fashion-mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        13,
+        73,
+        48,
+        10
+      ]
+    },
+    "name": "mlp-13-73-48",
+    "parameter_count": 15269,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-13-73-48",
+    "submitted_at": "2026-12-28"
+  },
+  {
     "author": "wd7512",
     "benchmark": "fashion-mnist",
     "details": {
@@ -5309,6 +5393,90 @@
     "score": 0.95,
     "submission": "example",
     "submitted_at": "2026-10-29"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        7,
+        44,
+        26,
+        10
+      ]
+    },
+    "name": "mlp-7-44-26",
+    "parameter_count": 7287,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-7-44-26",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        7,
+        46,
+        26,
+        10
+      ]
+    },
+    "name": "mlp-7-46-26",
+    "parameter_count": 7355,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-7-46-26",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        7,
+        48,
+        26,
+        10
+      ]
+    },
+    "name": "mlp-7-48-26",
+    "parameter_count": 7423,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-7-48-26",
+    "submitted_at": "2026-12-28"
+  },
+  {
+    "author": "Claude Code",
+    "benchmark": "mnist",
+    "details": {
+      "normalisation": true,
+      "samples": 70000,
+      "structure": [
+        784,
+        7,
+        56,
+        28,
+        10
+      ]
+    },
+    "name": "mlp-7-56-28",
+    "parameter_count": 7829,
+    "passed": true,
+    "score": 1.0,
+    "submission": "mlp-7-56-28",
+    "submitted_at": "2026-12-28"
   },
   {
     "author": "Claude Code (scheduled run)",
